@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تولدت مبارک ستایش</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+/* ============ پایه ============ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  background: #07080f;
+  color: #f1e8d6;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+
+.display {
+  font-family: "Lalezar", "Vazirmatn", Tahoma, sans-serif;
+  font-weight: 400;
+}
+
+/* ============ صحنه‌ی کیک ============ */
+.cake-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(ellipse at 50% 45%, #3a2418 0%, #170e0e 60%, #0a0707 100%);
+  transition: background 2.2s ease, opacity 1.6s ease;
+}
+
+.cake-scene.dark {
+  background: #000;
+}
+
+.cake-scene.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cake-halo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 560px;
+  height: 560px;
+  max-width: 120vw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 90, 0.2), transparent 65%);
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+.cake-scene.dark .cake-halo {
+  opacity: 0;
+}
+
+.cake-title {
+  position: relative;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: #f6e9cf;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.cake-sub {
+  position: relative;
+  color: #c9b79a;
+  font-size: 0.95rem;
+  text-align: center;
+  margin-bottom: 10px;
+  transition: opacity 0.6s ease;
+}
+
+.cake-scene.dark .cake-sub {
+  opacity: 0;
+}
+
+.cake {
+  position: relative;
+  width: min(88vw, 400px);
+  height: auto;
+  overflow: visible;
+}
+
+.cake .hit {
+  cursor: pointer;
+  fill: transparent;
+}
+
+.cake-hint {
+  position: relative;
+  margin-top: 14px;
+  color: #c9b79a;
+  font-size: 0.95rem;
+  text-align: center;
+  min-height: 1.9em;
+  transition: opacity 0.6s ease;
+}
+
+.cake-scene.dark .cake-hint {
+  opacity: 0;
+}
+
+.wish {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  color: #f6e9cf;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.6s ease 0.8s;
+}
+
+.cake-scene.dark .wish {
+  opacity: 1;
+}
+
+.cake-scene.dark .cake,
+.cake-scene.dark .cake-title {
+  opacity: 0;
+  transition: opacity 1.4s ease 0.5s;
+}
+
+/* شعله */
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(-2deg); }
+  25% { transform: scale(0.93, 1.08) rotate(2deg); }
+  50% { transform: scale(1.05, 0.96) rotate(-1deg); }
+  75% { transform: scale(0.96, 1.05) rotate(1.5deg); }
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 0.7s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+
+.flame.out {
+  opacity: 0;
+  animation: none;
+}
+
+/* دود */
+@keyframes smoke {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translateY(-50px) translateX(6px) scale(1.7); opacity: 0; }
+}
+
+.smoke {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.smoke.go {
+  animation: smoke 1.6s ease-out forwards;
+}
+
+/* ============ صفحه‌ی اصلی ============ */
+.main {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, #151833 0%, #090a16 55%, #05060c 100%);
+  animation: fade-in 2s ease both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 16px;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fade-up 1.4s ease forwards;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 8vw, 4.6rem);
+  line-height: 1.3;
+  color: #f6e9cf;
+  animation-delay: 1.8s;
+}
+
+.hero .age {
+  color: #d9b26f;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  margin-top: 2px;
+  animation-delay: 2.2s;
+}
+
+.eyes-wrap {
+  width: min(94vw, 760px);
+  margin: 28px 0 22px;
+}
+
+@keyframes eyes-in {
+  from { opacity: 0; transform: scale(0.94); filter: blur(10px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+.eyes {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 58% 50%;
+  opacity: 0;
+  animation: eyes-in 3s ease 0.6s forwards;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
+}
+
+.eyes-missing {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(217, 178, 111, 0.5);
+  border-radius: 16px;
+  color: #d9b26f;
+}
+
+.caption {
+  font-size: clamp(1.1rem, 3.4vw, 1.6rem);
+  color: #e7d7b8;
+  font-weight: 300;
+  animation-delay: 3s;
+}
+
+.scroll-hint {
+  margin-top: 56px;
+  color: #a99a80;
+  font-size: 0.9rem;
+  animation-delay: 4.2s;
+}
+
+.chevron {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 10px auto 0;
+  border-right: 2px solid #a99a80;
+  border-bottom: 2px solid #a99a80;
+  transform: rotate(45deg);
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(8px) rotate(45deg); }
+}
+
+/* ============ خاطره‌ها ============ */
+.section {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.section h2 {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  color: #f6e9cf;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tl-item {
+  position: relative;
+  margin-right: 6px;
+  padding: 0 28px 48px 0;
+  border-right: 1px solid rgba(217, 178, 111, 0.35);
+}
+
+.tl-item:last-child {
+  padding-bottom: 8px;
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d9b26f;
+}
+
+.tl-date {
+  color: #d9b26f;
+  font-size: 0.85rem;
+}
+
+.tl-item h3 {
+  font-family: "Lalezar", "Vazirmatn", Tahoma, sans-serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: #f6e9cf;
+  margin: 2px 0 6px;
+}
+
+.tl-item p {
+  color: #d8ccb6;
+  font-weight: 300;
+}
+
+/* ============ نامه ============ */
+.paper {
+  background: #f3e8d2;
+  color: #2c2117;
+  border-radius: 6px;
+  padding: 36px 30px 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  transform: rotate(-0.5deg);
+}
+
+.paper h2 {
+  font-size: 2rem;
+  color: #6b4a2b;
+  text-align: right;
+  margin-bottom: 18px;
+}
+
+.letter-body {
+  position: relative;
+}
+
+.letter-text {
+  white-space: pre-line;
+  font-size: 1.05rem;
+  line-height: 2.1;
+}
+
+.letter-text.ghost {
+  visibility: hidden;
+}
+
+.letter-text.live {
+  position: absolute;
+  inset: 0;
+}
+
+.letter-text.typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-right: 3px;
+  vertical-align: text-bottom;
+  background: #6b4a2b;
+  animation: blink 0.9s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.signature {
+  margin-top: 24px;
+  color: #6b4a2b;
+  font-family: "Lalezar", "Vazirmatn", Tahoma, sans-serif;
+  font-size: 1.25rem;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.signature.show {
+  opacity: 1;
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #8f8470;
+  font-size: 0.85rem;
+  padding: 0 16px 48px;
+}
+
+
+/* ---------- سورپرایزهای مخفی؛ بدون تغییر ظاهر بخش‌های اصلی ---------- */
+.secret-star {
+  position: absolute;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  color: #d9b26f;
+  background: rgba(217,178,111,.08);
+  font-size: 19px;
+  cursor: pointer;
+  opacity: .48;
+  transition: transform .25s ease, opacity .25s ease, background .25s ease;
+}
+.secret-star:hover, .secret-star:focus-visible {
+  opacity: 1;
+  transform: scale(1.2) rotate(15deg);
+  background: rgba(217,178,111,.18);
+  outline: 1px solid rgba(217,178,111,.45);
+}
+.hero .secret-star { top: 18%; left: max(7%, calc(50% - 360px)); }
+.section .secret-star { top: 28px; left: 8%; }
+.paper { position: relative; }
+.paper .secret-star { top: 14px; left: 14px; }
+.secret-progress {
+  position: fixed;
+  z-index: 8;
+  bottom: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  border: 1px solid rgba(217,178,111,.22);
+  border-radius: 30px;
+  color: #c9b79a;
+  background: rgba(7,8,15,.72);
+  font-size: 12px;
+  opacity: .72;
+  backdrop-filter: blur(8px);
+}
+.secret-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(0,0,0,.78);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.secret-modal.open { opacity: 1; pointer-events: auto; }
+.secret-card {
+  width: min(100%, 430px);
+  padding: 30px 24px;
+  border: 1px solid rgba(217,178,111,.4);
+  border-radius: 22px;
+  color: #f1e8d6;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #25213a, #10111d 72%);
+  box-shadow: 0 20px 70px rgba(0,0,0,.45);
+  transform: translateY(14px) scale(.98);
+  transition: transform .35s ease;
+}
+.secret-modal.open .secret-card { transform: translateY(0) scale(1); }
+.secret-card h3 { color: #e8c98e; font-size: 1.65rem; margin-bottom: 12px; }
+.secret-card p { line-height: 2; }
+.secret-close {
+  margin-top: 20px;
+  padding: 8px 22px;
+  border: 1px solid rgba(217,178,111,.5);
+  border-radius: 30px;
+  color: #f6e9cf;
+  background: rgba(217,178,111,.12);
+  font: inherit;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .hero .secret-star { top: 12%; left: 7%; }
+  .section .secret-star { top: 18px; left: 5%; }
+}
+
+</style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+(function () {
+  "use strict";
+
+  /* ==========================================================
+     ✏️  همه‌ی متن‌های سایت رو از همین بخش عوض کن
+     ========================================================== */
+  var SETTINGS = {
+    name: "ستایش",
+    age: 17,
+
+    // متن بالای کیک
+    wishTitle: "ستایش، یه آرزو کن",
+
+    // متن زیر عکس چشم‌ها
+    eyesCaption: "این نگاه آشنا رو که می‌بینم، یاد کلی خاطره می‌افتم",
+
+    // خاطره‌ها
+    memories: [
+      {
+        date: "از همون بچگی",
+        title: "همیشه پای ثابت خاطره‌هام",
+        text: "از اون روزایی که با هم بازی می‌کردیم تا همین الان، کلی خاطره داریم؛ خوب و بدش همشون مال خودمونه.",
+      },
+      {
+        date: "اون روزا",
+        title: "بحث‌های الکی خودمون",
+        text: "چقدر سر چیزای کوچیک بحث می‌کردیم؛ بعضی وقتا هنوزم یادشون می‌افتم خنده‌م می‌گیره.",
+      },
+      {
+        date: "بعضی شب‌ها",
+        title: "حرفایی که تمومی نداشت",
+        text: "اون وقتایی که می‌نشستیم و از هر چیزی حرف می‌زدیم، حتی وقتی حرف خاصی هم نداشتیم. همون لحظه‌های ساده قشنگ بودن.",
+      },
+      {
+        date: "هر وقت لازم بوده",
+        title: "خواهرمی دیگه",
+        text: "شاید همیشه به زبون نیارم، ولی بودنت برام مهمه. خوبه که توی این زندگی همدیگه رو داریم.",
+      },
+    ],
+
+    // نامه (هر خط یه پاراگراف)
+    letterTitle: "چند خط برای تو",
+    letter: [
+      "ستایش، تولدت مبارک؛ ۱۷ ساله شدی بالاخره.",
+      "راستش نمی‌خواستم امسال فقط یه تبریک ساده بگم. نشستم این صفحه رو درست کردم که یه چیزی از خودم برات مونده باشه. عکس چشمات رو هم گذاشتم چون به نظرم قشنگ‌ترین قسمت این صفحه همینه.",
+      "امیدوارم امسال کلی اتفاق خوب برات بیفته، به چیزایی که می‌خوای برسی و بیشتر از همیشه خوشحال باشی.",
+      "هرچقدر هم بزرگ‌تر بشی، بازم همون ستایش خودمی. شاید همیشه نگم، ولی خیلی دوستت دارم.",
+    ],
+    signature: "از طرف داداشت",
+
+    footer: "همیشه بخند ستایش؛ تولدت مبارک",
+  };
+
+  // آدرس عکس چشم‌ها (در نسخه‌ی ساخته‌شده این مقدار از بیرون تنظیم می‌شه)
+
+  /* ==========================================================
+     کدهای سایت (اگه برنامه‌نویسی بلد نیستی، دست نزن)
+     ========================================================== */
+  var FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+  function toFa(n) {
+    return String(n).replace(/\d/g, function (d) {
+      return FA_DIGITS.charAt(Number(d));
+    });
+  }
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function observeOnce(node, threshold, cb) {
+    if (!("IntersectionObserver" in window)) {
+      cb();
+      return;
+    }
+    var io = new IntersectionObserver(
+      function (entries) {
+        if (entries[0].isIntersecting) {
+          io.disconnect();
+          cb();
+        }
+      },
+      { threshold: threshold }
+    );
+    io.observe(node);
+  }
+
+  /* ---------- صحنه‌ی کیک ---------- */
+  function buildCake(root, onDone) {
+    var xs = [100, 130, 160, 190, 220];
+    var colors = ["#e9b872", "#e6a5a8", "#a9c7d8", "#cfd9a3", "#d9b8e0"];
+    var remaining = xs.length;
+
+    var scallopBottom = "";
+    for (var i = 0; i < 10; i++) scallopBottom += "q-11 22 -22 0 ";
+    var scallopTop = "";
+    for (var j = 0; j < 8; j++) scallopTop += "q-10 20 -20 0 ";
+
+    var candles = xs
+      .map(function (x, idx) {
+        return (
+          '<g data-candle="' + idx + '">' +
+          '<rect x="' + (x - 4) + '" y="84" width="8" height="46" rx="2" fill="' + colors[idx] + '"/>' +
+          '<rect x="' + (x - 4) + '" y="96" width="8" height="4" fill="#fff" opacity="0.5"/>' +
+          '<rect x="' + (x - 4) + '" y="108" width="8" height="4" fill="#fff" opacity="0.5"/>' +
+          '<line x1="' + x + '" y1="84" x2="' + x + '" y2="78" stroke="#3a2a22" stroke-width="1.5"/>' +
+          '<g class="flame" style="animation-delay:' + (idx * 0.12).toFixed(2) + 's">' +
+          '<path d="M' + x + " 50 C " + (x + 9) + " 62, " + (x + 7) + " 78, " + x + " 78 C " + (x - 7) + " 78, " + (x - 9) + " 62, " + x + ' 50 Z" fill="#ffc34d"/>' +
+          '<path d="M' + x + " 62 C " + (x + 4) + " 68, " + (x + 3) + " 77, " + x + " 77 C " + (x - 3) + " 77, " + (x - 4) + " 68, " + x + ' 62 Z" fill="#fff4c2"/>' +
+          "</g>" +
+          '<circle class="smoke" cx="' + x + '" cy="70" r="5" fill="#cfc6bb"/>' +
+          '<rect class="hit" x="' + (x - 15) + '" y="36" width="30" height="100"/>' +
+          "</g>"
+        );
+      })
+      .join("");
+
+    var svg =
+      '<svg class="cake" viewBox="0 0 320 290" xmlns="http://www.w3.org/2000/svg" aria-label="کیک تولد">' +
+      '<ellipse cx="160" cy="272" rx="142" ry="16" fill="#cdbd9f"/>' +
+      '<ellipse cx="160" cy="268" rx="142" ry="15" fill="#eadfc7"/>' +
+      '<rect x="50" y="190" width="220" height="76" rx="12" fill="#e9cf9e"/>' +
+      '<path d="M50 190 H270 V200 ' + scallopBottom + 'Z" fill="#fbf3e4"/>' +
+      '<circle cx="80" cy="238" r="4" fill="#c98f5a"/><circle cx="120" cy="244" r="4" fill="#c98f5a"/>' +
+      '<circle cx="160" cy="238" r="4" fill="#c98f5a"/><circle cx="200" cy="244" r="4" fill="#c98f5a"/>' +
+      '<circle cx="240" cy="238" r="4" fill="#c98f5a"/>' +
+      '<rect x="80" y="128" width="160" height="64" rx="10" fill="#d9878d"/>' +
+      '<path d="M80 128 H240 V138 ' + scallopTop + 'Z" fill="#fbf3e4"/>' +
+      '<text x="160" y="177" text-anchor="middle" font-size="32" fill="#fffaf0" font-family="Lalezar, Vazirmatn, Tahoma, sans-serif">' +
+      toFa(SETTINGS.age) + "</text>" +
+      candles +
+      "</svg>";
+
+    var scene = el("section", "cake-scene");
+    scene.innerHTML =
+      '<div class="cake-halo"></div>' +
+      '<h1 class="cake-title display">' + SETTINGS.wishTitle + "</h1>" +
+      '<p class="cake-sub">اول آرزو کن، بعد شمع‌ها رو خاموش کن</p>' +
+      svg +
+      '<p class="cake-hint"></p>' +
+      '<div class="wish display">آرزوتو کردی؟</div>';
+    root.appendChild(scene);
+
+    var hint = scene.querySelector(".cake-hint");
+    function updateHint() {
+      hint.textContent =
+        remaining > 0 ? "هر شمع رو لمس کن · " + toFa(remaining) + " شمع مونده" : "";
+    }
+    updateHint();
+
+    var groups = scene.querySelectorAll("[data-candle]");
+    Array.prototype.forEach.call(groups, function (g) {
+      var done = false;
+      g.querySelector(".hit").addEventListener("click", function () {
+        if (done) return;
+        done = true;
+        g.querySelector(".flame").classList.add("out");
+        g.querySelector(".smoke").classList.add("go");
+        remaining -= 1;
+        updateHint();
+        if (remaining === 0) {
+          setTimeout(function () {
+            scene.classList.add("dark");
+          }, 700);
+          setTimeout(function () {
+            onDone(scene);
+          }, 4200);
+        }
+      });
+    });
+  }
+
+  /* ---------- ستاره‌ها ---------- */
+  function startStars(canvas) {
+    var ctx = canvas.getContext("2d");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0;
+    var h = 0;
+    var stars = [];
+    var shooting = [];
+    var hues = [45, 210, 30, 200];
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.floor((w * h) / 5000);
+      stars = [];
+      for (var i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.4 + 0.3,
+          appear: Math.random() * 7,
+          speed: Math.random() * 1.5 + 0.5,
+          phase: Math.random() * Math.PI * 2,
+          hue: hues[Math.floor(Math.random() * hues.length)],
+        });
+      }
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    var start = performance.now();
+    var lastShoot = 0;
+
+    function draw(now) {
+      var t = (now - start) / 1000;
+      ctx.clearRect(0, 0, w, h);
+
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        var fade = Math.min(1, Math.max(0, (t - s.appear) / 1.5));
+        if (fade <= 0) continue;
+        var tw = 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
+        ctx.globalAlpha = fade * tw;
+        ctx.fillStyle = "hsl(" + s.hue + ", 70%, 88%)";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (t > 5 && t - lastShoot > 5 + Math.random() * 4) {
+        lastShoot = t;
+        shooting.push({
+          x: Math.random() * w * 0.7 + w * 0.3,
+          y: Math.random() * h * 0.35,
+          vx: -(6 + Math.random() * 3),
+          vy: 3 + Math.random() * 2,
+          life: 1,
+        });
+      }
+      for (var k = shooting.length - 1; k >= 0; k--) {
+        var m = shooting[k];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= 0.016;
+        if (m.life <= 0) {
+          shooting.splice(k, 1);
+          continue;
+        }
+        var g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 9, m.y - m.vy * 9);
+        g.addColorStop(0, "rgba(255,245,225," + m.life + ")");
+        g.addColorStop(1, "rgba(255,245,225,0)");
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.vx * 9, m.y - m.vy * 9);
+        ctx.stroke();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  /* ---------- کانفتی ---------- */
+  function fireConfetti() {
+    var canvas = document.createElement("canvas");
+    canvas.style.cssText =
+      "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100";
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext("2d");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var colors = ["#d9b26f", "#f3e8d2", "#e6a5a8", "#a9c7d8", "#cfd9a3"];
+    var pieces = [];
+    for (var i = 0; i < 180; i++) {
+      var fromLeft = Math.random() > 0.5;
+      var angle = (fromLeft ? -60 : -120) * (Math.PI / 180) + (Math.random() - 0.5) * 0.9;
+      var speed = 10 + Math.random() * 12;
+      pieces.push({
+        x: fromLeft ? 0 : w,
+        y: h,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        size: 5 + Math.random() * 7,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.3,
+      });
+    }
+
+    var duration = 5000;
+    var start = performance.now();
+    function tick(now) {
+      var elapsed = now - start;
+      ctx.clearRect(0, 0, w, h);
+      for (var k = 0; k < pieces.length; k++) {
+        var p = pieces[k];
+        p.vy += 0.22;
+        p.vx *= 0.992;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, 1 - elapsed / duration);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        ctx.restore();
+      }
+      if (elapsed < duration) requestAnimationFrame(tick);
+      else if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- ستاره‌های مخفی ---------- */
+  function addSecretHunt(root, hero, timeline, paper) {
+    var found = {};
+    var total = 3;
+    var progress = el("div", "secret-progress", "ستاره‌های مخفی: ۰ از ۳");
+    var modal = el("div", "secret-modal");
+    modal.innerHTML =
+      '<div class="secret-card" role="dialog" aria-modal="true" aria-labelledby="secret-title">' +
+      '<h3 class="display" id="secret-title">یه چیز دیگه هم هست...</h3>' +
+      '<p>خب، پیداشون کردی! این چندتا ستاره رو قایم کردم که یه کم بیشتر توی سایت بچرخی. خواستم یه چیز کوچیک از خودم برات درست کرده باشم. تولدت مبارک ستایش؛ مراقب خنده‌هات باش.</p>' +
+      '<button class="secret-close" type="button">ادامه‌ی خاطره‌ها</button></div>';
+    root.appendChild(progress);
+    root.appendChild(modal);
+
+    function update() {
+      var count = Object.keys(found).length;
+      var digits = ["۰","۱","۲","۳"];
+      progress.textContent = "ستاره‌های مخفی: " + digits[count] + " از ۳";
+      if (count === total) {
+        setTimeout(function () { modal.classList.add("open"); }, 450);
+      }
+    }
+    function add(target, id, label) {
+      var star = el("button", "secret-star", "✦");
+      star.type = "button";
+      star.setAttribute("aria-label", label);
+      star.title = label;
+      star.addEventListener("click", function () {
+        if (found[id]) return;
+        found[id] = true;
+        star.textContent = "★";
+        star.style.opacity = "1";
+        star.style.background = "rgba(217,178,111,.2)";
+        update();
+      });
+      target.appendChild(star);
+    }
+    add(hero, "one", "ستاره‌ی مخفی اول");
+    add(timeline, "two", "ستاره‌ی مخفی دوم");
+    add(paper, "three", "ستاره‌ی مخفی سوم");
+
+    modal.querySelector(".secret-close").addEventListener("click", function () {
+      modal.classList.remove("open");
+    });
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) modal.classList.remove("open");
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") modal.classList.remove("open");
+    });
+  }
+
+  /* ---------- صفحه‌ی اصلی ---------- */
+  function buildMain(root) {
+    var main = el("main", "main");
+
+    var canvas = el("canvas", "stars");
+    main.appendChild(canvas);
+
+    // بالای صفحه: اسم + عکس چشم‌ها
+    var hero = el("section", "hero");
+    hero.innerHTML =
+      '<h1 class="display fade-up">تولدت مبارک ' + SETTINGS.name + "</h1>" +
+      '<p class="age fade-up">' + toFa(SETTINGS.age) + " سالگیت مبارک</p>" +
+      '<div class="scroll-hint fade-up">برای دیدن خاطره‌ها پایین بیا<span class="chevron"></span></div>';
+    main.appendChild(hero);
+
+    // خاطره‌ها
+    var tl = el("section", "section");
+    tl.appendChild(el("h2", "display", "خاطره‌های ما"));
+    SETTINGS.memories.forEach(function (m) {
+      var item = el(
+        "div",
+        "tl-item reveal",
+        '<div class="tl-date">' + m.date + "</div><h3>" + m.title + "</h3><p>" + m.text + "</p>"
+      );
+      tl.appendChild(item);
+      observeOnce(item, 0.25, function () {
+        item.classList.add("show");
+      });
+    });
+    main.appendChild(tl);
+
+    // نامه
+    var full = SETTINGS.letter.join("\n\n");
+    var letterSec = el("section", "section");
+    var paper = el("div", "paper reveal");
+    paper.innerHTML =
+      '<h2 class="display">' + SETTINGS.letterTitle + "</h2>" +
+      '<div class="letter-body">' +
+      '<p class="letter-text ghost"></p>' +
+      '<p class="letter-text live"></p>' +
+      "</div>" +
+      '<div class="signature">' + SETTINGS.signature + "</div>";
+    letterSec.appendChild(paper);
+    main.appendChild(letterSec);
+
+    var ghost = paper.querySelector(".ghost");
+    var live = paper.querySelector(".live");
+    var sign = paper.querySelector(".signature");
+    ghost.textContent = full;
+
+    observeOnce(paper, 0.2, function () {
+      paper.classList.add("show");
+      var count = 0;
+      live.classList.add("typing");
+      var timer = setInterval(function () {
+        count += 1;
+        live.textContent = full.slice(0, count);
+        if (count >= full.length) {
+          clearInterval(timer);
+          live.classList.remove("typing");
+          sign.classList.add("show");
+          fireConfetti();
+        }
+      }, 32);
+    });
+
+    main.appendChild(el("p", "footer", SETTINGS.footer));
+
+    root.appendChild(main);
+    addSecretHunt(root, hero, tl, paper);
+    startStars(canvas);
+  }
+
+  function init() {
+    var root = document.getElementById("app");
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "1");
+
+    buildCake(root, function (scene) {
+      buildMain(root);
+      scene.classList.add("leaving");
+      setTimeout(function () {
+        if (scene.parentNode) scene.parentNode.removeChild(scene);
+      }, 2000);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+  </body>
+</html>
